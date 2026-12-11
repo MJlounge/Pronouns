@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pronouns Quiz Worksheet</title>
+<meta name="claude:search" content="Interactive pronouns quiz worksheet for primary students. Includes a short animation, 10 multiple-choice questions, 10 fill-in-the-blanks, 10 drag-and-drop sentences and a labelling exercise, with instant feedback and a final score out of 40. Bright, large-font design for phones and laptops.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#fff6d6;--card:#fff;--ink:#27264a;--mut:#5a5882;--pink:#e8317a;--org:#f26a00;--grn:#12a150;--blu:#1f78ee;--pur:#7c4dff;--ok:#d6f7e3;--bad:#ffdde3;--line:#d9d4f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191640;--card:#27235c;--ink:#fff;--mut:#d3cff7;--ok:#0f5a37;--bad:#6c1d2e;--line:#4a4590}}
+:root[data-theme="dark"]{--bg:#191640;--card:#27235c;--ink:#fff;--mut:#d3cff7;--ok:#0f5a37;--bad:#6c1d2e;--line:#4a4590}
+*{box-sizing:border-box}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.5 "Baloo 2","Comic Sans MS",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:12px 14px 30px}
+h1{font-size:2.1rem;line-height:1.15;margin:8px 0;text-align:center;color:var(--pink)}
+.sub{text-align:center;color:var(--mut);margin:0 0 12px}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pur);color:#fff;border-radius:16px;padding:8px 14px;margin:8px 0 16px;font-weight:800;font-size:1.15rem}
+#bar div{display:flex;justify-content:space-between}
+#prog{height:10px;background:#ffffff55;border-radius:9px;margin-top:4px;overflow:hidden}#pf{height:100%;width:0;background:#ffd93b;transition:width .4s}
+section{background:var(--card);border-radius:22px;margin:0 0 20px;overflow:hidden;box-shadow:0 5px 0 var(--line)}
+section>h2{margin:0;padding:10px 16px;color:#fff;font-size:1.4rem}
+.body{padding:12px 14px}.note{color:var(--mut);margin:0 0 10px}
+.q{border:3px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px;font-size:1.1rem}
+.q.right{border-color:var(--grn);background:var(--ok)}.q.wrong{border-color:#e5384f;background:var(--bad)}
+.qt{font-weight:700;font-size:1.25rem}.n{display:inline-block;background:var(--org);color:#fff;border-radius:50%;width:1.7em;height:1.7em;text-align:center;margin-right:6px}
+button{font:inherit;cursor:pointer}
+.opt,.lb{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 14px;min-height:50px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.opt:hover:not(:disabled),.lb:hover:not(:disabled){border-color:var(--blu)}
+.opt.ok,.lb.ok{background:var(--grn);border-color:var(--grn);color:#fff}.opt.no,.lb.no{background:#e5384f;border-color:#e5384f;color:#fff}
+.fb{margin:6px 0 0;font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px;background:#ffd93b44;border-radius:14px}
+.chip{background:var(--blu);color:#fff;border-radius:12px;padding:6px 16px;font-weight:800;font-size:1.2rem;touch-action:none;user-select:none;cursor:grab}
+.chip.sel{outline:4px solid var(--org)}.chip.used{display:none}.chip.dragging{opacity:.35}
+.chip.ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 6px 14px #0006}
+.chip.shake,.slot.bad{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.slot,.fi{display:inline-block;min-width:5.5em;min-height:1.6em;vertical-align:middle;border:3px dashed var(--pur);border-radius:10px;padding:0 10px;text-align:center;font-weight:800;color:var(--ink);background:transparent;font-family:inherit;font-size:1.1rem}
+.fi{width:7em}.slot.hl{background:#ffd93b88}.slot.ok{border:3px solid var(--grn);background:var(--grn);color:#fff}.slot.bad{border-color:#e5384f}
+.hint{color:var(--mut);font-size:.9rem}
+.go{background:var(--grn);color:#fff;border:0;border-radius:12px;padding:6px 16px;font-weight:800;margin-left:6px}
+.go:disabled{opacity:.5}
+.tag{display:inline-block;min-width:8em;min-height:1.7em;border:3px dashed var(--pur);border-radius:10px;padding:0 10px;font-weight:800;margin-right:4px;text-align:center}
+.tag.ok{background:var(--grn);border-color:var(--grn);color:#fff}.tag.no{background:#e5384f;border-color:#e5384f;color:#fff}
+mark{background:#ffd93b;color:#27264a;border-radius:8px;padding:0 6px;font-weight:800}
+.lbs{display:flex;flex-wrap:wrap;gap:6px}.lb{width:auto;min-height:44px;padding:4px 12px;margin:0}
+#stage{font-size:1.7rem;text-align:center;font-weight:800;padding:14px 6px}
+#stage span{display:inline-block;transition:color .3s}
+#stage .dull{color:#e5384f;text-decoration:underline wavy;animation:sh .5s infinite}
+#stage .good{color:var(--grn);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3) rotate(-15deg)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+#cap{text-align:center;font-size:1.25rem;font-weight:700;min-height:2.2em}
+.big{background:var(--org);color:#fff;border:0;border-radius:16px;padding:10px 24px;font-weight:800;font-size:1.3rem;display:block;margin:10px auto}
+#res{display:none;text-align:center;background:var(--card);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line);font-size:1.2rem}
+#res .sc{font-size:3rem;font-weight:800;color:var(--pink);line-height:1.1}
+footer{text-align:center;font-weight:800;font-size:1.2rem;color:var(--mut);margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌈 Pronouns Quiz Worksheet</h1>
+<p class="sub">Day 3 • Pronouns and Their Types • 1 mark for each question (40 marks)</p>
+<div id="bar"><div><span>⭐ Score: <b id="sc">0</b> / 40</span><span><span id="an">0</span> / 40 answered</span></div><div id="prog"><div id="pf"></div></div></div>
+
+<section><h2 style="background:var(--pur)">🎬 Watch: Why do we need pronouns?</h2><div class="body">
+<div id="stage"></div><div id="cap"></div><button class="big" id="play" style="background:var(--pur)">▶ Play again</button></div></section>
+
+<section><h2 style="background:var(--pink)">A. Multiple Choice <small>(10 marks)</small></h2><div class="body"><p class="note">Tap the best answer.</p><div id="mcq"></div></div></section>
+<section><h2 style="background:var(--org)">B. Fill in the Blanks <small>(10 marks)</small></h2><div class="body"><p class="note">Type the missing pronoun, then press Check. Word bank:</p><div class="bank" id="wb"></div><div id="fill"></div></div></section>
+<section><h2 style="background:var(--grn)">C. Drag and Drop <small>(10 marks)</small></h2><div class="body"><p class="note">Drag a word into its blank (or tap a word, then tap a blank). 1 mark if right the first time.</p><div class="bank" id="bank"></div><div id="dnd"></div><p class="fb" id="dfb"></p></div></section>
+<section><h2 style="background:var(--blu)">D. Labelling Exercise <small>(10 marks)</small></h2><div class="body"><p class="note">Label the highlighted pronoun: choose its type.</p><div id="lab"></div></div></section>
+
+<button class="big" id="fin">🏁 Finish &amp; see my final score</button>
+<div id="res"></div>
+<footer>[Your name]</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const S={mcq:0,fill:0,dnd:0,lab:0},D={mcq:0,fill:0,dnd:0,lab:0};
+function upd(){const s=S.mcq+S.fill+S.dnd+S.lab,d=D.mcq+D.fill+D.dnd+D.lab;$("#sc").textContent=s;$("#an").textContent=d;$("#pf").style.width=d*2.5+"%"}
+function done(k,ok){D[k]++;if(ok)S[k]++;upd()}
+
+/* Animation */
+const P=[["Ali"],[" went to "],["Ali’s","his"],[" house, and "],["Ali","he"],[" ate "],["Ali’s","his"],[" lunch."]];
+let busy=0;
+function play(){if(busy)return;busy=1;$("#play").disabled=true;const st=$("#stage");st.innerHTML="";
+ const sp=P.map(p=>{const s=E("span","",p[0]);if(p[1])s.className="dull";st.appendChild(s);return s});
+ $("#cap").textContent="😵 Ali, Ali, Ali… too much repeating!";
+ let t=1600;P.forEach((p,i)=>{if(!p[1])return;setTimeout(()=>{sp[i].className="good";sp[i].textContent=p[1]},t);t+=800});
+ setTimeout(()=>{$("#cap").textContent="🦸 Pronouns take the place of nouns, so we don’t repeat names!";busy=0;$("#play").disabled=false},t+300)}
+$("#play").onclick=play;
+
+/* MCQ */
+const M=[["What is a pronoun?","A word used in place of a noun",["A word that describes a noun","An action word","A word that joins sentences"],"A pronoun stands in for a noun so we don’t repeat it."],
+["Which pronoun is ALWAYS written with a capital letter?","I",["he","we","you"],"“I” is the only pronoun that always has a capital."],
+["___ is my sister.","She",["Her","Him","Them"],"A subject pronoun does the action, so “She” fits."],
+["Give the book to ___.","me",["I","she","he"],"After “to” we use an object pronoun: me."],
+["Which pronoun points to ONE thing that is FAR away?","that",["this","these","those"],"Far + singular = that."],
+["Which word is an interrogative pronoun (it asks a question)?","who",["she","they","myself"],"Who, whom, what, which and whose ask questions."],
+["She hurt ___.","herself",["her","she","hers"],"A reflexive pronoun ends in -self or -selves."],
+["The boy ___ won is my cousin.","who",["they","myself","those"],"“Who” joins the describing part to the boy (relative pronoun)."],
+["Which sentence is correct?","He and I went to the park.",["Me and him went to the park.","Him and me went to the park.","Me and he went to the park."],"Remove the other person: “I went” is right, “Me went” is wrong!"],
+["In the word “pronoun”, what does “pro” mean?","for",["against","before","many"],"Pro (for) + noun (name) = a word that stands in for a noun."]];
+M.forEach((m,i)=>{const q=E("div","q");q.innerHTML=`<div class="qt"><span class="n">${i+1}</span>${m[0]}</div>`;
+ const fb=E("div","fb"),bs=shuf([m[1],...m[2]]).map(o=>{const b=E("button","opt",o);b.onclick=()=>{const r=o===m[1];bs.forEach(x=>{x.disabled=true;if(x.textContent===m[1])x.classList.add("ok")});if(!r)b.classList.add("no");q.classList.add(r?"right":"wrong");fb.textContent=(r?"✅ Correct! ":"❌ Not quite. ")+m[3];done("mcq",r)};q.appendChild(b);return b});
+ q.appendChild(fb);$("#mcq").appendChild(q)});
+
+/* Fill in the blanks */
+const F=[["Ali went home. "," ate his lunch.","he"],["Sara is my friend. I like ",".","her"],["The students are happy. "," are playing.","they"],["My brother and I love cricket. "," play every day.","we"],["This is Ahmed’s bag. It is "," bag.","his"],["We worked hard, so the teacher praised ",".","us"],["The cat licked "," clean.","itself"],[""," is at the door?","who"],["Look over there! "," are my shoes.","those"],["I made this cake by ",".","myself"]];
+$("#wb").innerHTML=shuf(F.map(f=>f[2])).map(w=>`<span class="chip" style="cursor:default">${w}</span>`).join("");
+F.forEach((f,i)=>{const q=E("div","q"),i1=E("input","fi");i1.autocomplete="off";i1.autocapitalize="off";i1.setAttribute("aria-label","Answer "+(i+1));
+ const g=E("button","go","Check"),fb=E("div","fb");q.innerHTML=`<span class="n">${i+1}</span>${f[0]}`;q.append(i1,f[1],g,fb);
+ const chk=()=>{if(g.disabled||!i1.value.trim())return;const r=i1.value.trim().toLowerCase()===f[2];g.disabled=i1.disabled=true;q.classList.add(r?"right":"wrong");fb.textContent=r?"✅ Correct! Well done!":"❌ The answer is “"+f[2]+"”.";done("fill",r)};
+ g.onclick=chk;i1.onkeydown=e=>{if(e.key==="Enter")chk()};$("#fill").appendChild(q)});
+
+/* Drag and drop */
+const G=[["Ayesha is my teacher. ","She"," teaches English.","a woman"],["I saw Ali in the park. I waved at ","him",".","one boy"],["The kids are tired. Let’s help ","them",".","many kids"],["We love ","our"," school.","belongs to us"],["You should believe in ","yourself",".","you + self"],["Look over there! ","That"," is my house.","far away"],["","Which"," of these two pens is yours?","a question"],["The red book is ","mine",".","belongs to me"],["Look here! ","These"," are my shoes.","near, many"],["The girl ","whom"," I met is kind.","joins two ideas"]];
+let sel=null,dr=null;
+shuf(G.map(g=>g[1].toLowerCase())).forEach(w=>{const c=E("span","chip",w);c.dataset.w=w;c.onpointerdown=cd;c.onpointermove=cm;c.onpointerup=cu;c.onpointercancel=cx;$("#bank").appendChild(c)});
+G.forEach((g,i)=>{const q=E("div","q"),s=E("span","slot","&nbsp;");s.dataset.a=g[1];s.onclick=()=>{if(sel)drop(sel,s)};
+ q.innerHTML=`<span class="n">${i+1}</span>${g[0]}`;q.append(s,g[2]);q.insertAdjacentHTML("beforeend",` <span class="hint">(${g[3]})</span>`);s.q=q;$("#dnd").appendChild(q)});
+function cd(e){const c=e.currentTarget;dr={c,x:e.clientX,y:e.clientY,m:0,id:e.pointerId};c.setPointerCapture(e.pointerId)}
+function cm(e){if(!dr)return;if(!dr.m&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)>8){dr.m=1;dr.g=dr.c.cloneNode(true);dr.g.className="chip ghost";document.body.appendChild(dr.g);dr.c.classList.add("dragging")}
+ if(dr.m){dr.g.style.left=e.clientX+"px";dr.g.style.top=e.clientY+"px";document.querySelectorAll(".slot.hl").forEach(s=>s.classList.remove("hl"));const s=document.elementFromPoint(e.clientX,e.clientY)?.closest(".slot");if(s&&!s.dataset.f)s.classList.add("hl")}}
+function cu(e){if(!dr)return;const d=dr;if(d.m){const s=document.elementFromPoint(e.clientX,e.clientY)?.closest(".slot");cx();if(s)drop(d.c,s)}else{dr=null;const was=d.c.classList.contains("sel");document.querySelectorAll(".chip.sel").forEach(x=>x.classList.remove("sel"));sel=was?null:d.c;if(sel){sel.classList.add("sel");$("#dfb").textContent="👆 Now tap a blank."}}}
+function cx(){if(!dr)return;dr.g&&dr.g.remove();dr.c.classList.remove("dragging");document.querySelectorAll(".slot.hl").forEach(s=>s.classList.remove("hl"));dr=null}
+function drop(c,s){if(s.dataset.f)return;document.querySelectorAll(".chip.sel").forEach(x=>x.classList.remove("sel"));sel=null;
+ if(c.dataset.w===s.dataset.a.toLowerCase()){s.textContent=s.dataset.a;s.className="slot ok";s.dataset.f=1;c.classList.add("used");s.q.classList.add("right");$("#dfb").textContent="✅ Great!";done("dnd",!s.miss)}
+ else{s.miss=1;s.classList.remove("bad");void s.offsetWidth;s.classList.add("bad");c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),400);$("#dfb").textContent="❌ Not quite. Try another word!"}}
+
+/* Labelling */
+const T={Subject:"#e8317a",Object:"#f26a00",Possessive:"#12a150",Reflexive:"#7c4dff",Demonstrative:"#1f78ee",Interrogative:"#c2185b",Relative:"#00838f"};
+const L=[["","She"," is my sister.","Subject"],["Give the book to ","me",".","Object"],["","This"," is my book.","Demonstrative"],["","Who"," is at the door?","Interrogative"],["She hurt ","herself",".","Reflexive"],["The boy ","who"," won is my cousin.","Relative"],["That bag is ","mine",".","Possessive"],["The teacher praised ","us",".","Object"],["","We"," love cricket.","Subject"],["Which one is ","yours","?","Possessive"]];
+L.forEach((l,i)=>{const q=E("div","q"),tg=E("span","tag","label ↓"),fb=E("div","fb");
+ q.innerHTML=`<div><span class="n">${i+1}</span>${l[0]}<mark>${l[1]}</mark>${l[2]}</div>`;
+ const row=E("div","lbs");const bs=Object.keys(T).map(k=>{const b=E("button","lb",k);b.style.borderColor=T[k];b.onclick=()=>{const r=k===l[3];bs.forEach(x=>x.disabled=true);tg.textContent=k;tg.className="tag "+(r?"ok":"no");q.classList.add(r?"right":"wrong");fb.textContent=r?"✅ Yes! “"+l[1]+"” is a "+l[3].toLowerCase()+" pronoun.":"❌ It is a "+l[3].toLowerCase()+" pronoun.";done("lab",r)};row.appendChild(b);return b});
+ q.insertBefore(tg,q.firstChild);q.append(row,fb);$("#lab").appendChild(q)});
+
+/* Final score */
+$("#fin").onclick=()=>{const s=S.mcq+S.fill+S.dnd+S.lab,d=D.mcq+D.fill+D.dnd+D.lab,r=$("#res");
+ const m=s>=36?"🏆 Superstar! You are a pronoun pro!":s>=28?"🌟 Great job!":s>=20?"👍 Good work! Keep practising.":"💪 Keep going! Watch the lesson again and try once more.";
+ r.style.display="block";r.innerHTML=`<div>Your final score</div><div class="sc">${s} / 40</div><p>${m}</p><p>A. MCQ: ${S.mcq}/10 &nbsp; B. Blanks: ${S.fill}/10<br>C. Drag &amp; Drop: ${S.dnd}/10 &nbsp; D. Labelling: ${S.lab}/10</p>${d<40?`<p class="hint">You left ${40-d} question(s) unanswered.</p>`:""}<button class="big" onclick="location.reload()">🔄 Try again</button>`;r.scrollIntoView({behavior:"smooth"})};
+setTimeout(play,500);
+</script>
+</body>
+</html>
